@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NadilPOS - Modern Point of Sale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons for premium feel -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="ph-fill ph-storefront"></i>
+                </div>
+                <h1>NadilPOS</h1>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" data-view="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-view="pos">
+                    <i class="ph ph-shopping-cart"></i>
+                    <span>POS / Sale</span>
+                </li>
+                <li data-view="products">
+                    <i class="ph ph-package"></i>
+                    <span>Products</span>
+                </li>
+                <li data-view="inventory">
+                    <i class="ph ph-warehouse"></i>
+                    <span>Inventory</span>
+                </li>
+                <li data-view="dealers">
+                    <i class="ph ph-users-three"></i>
+                    <span>Dealers</span>
+                </li>
+                <li data-view="purchases">
+                    <i class="ph ph-truck"></i>
+                    <span>Purchases</span>
+                </li>
+                <li data-view="reports">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Reports</span>
+                </li>
+            </ul>
+
+            <div class="user-profile">
+                <div class="avatar">A</div>
+                <div class="user-info">
+                    <span class="name">Admin User</span>
+                    <span class="role">Owner</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="top-actions">
+                    <div class="date-display" id="current-date">
+                        <!-- Date will be injected here -->
+                    </div>
+                </div>
+            </header>
+
+            <div id="content-area" class="content-scrollable">
+                <!-- Views will be injected here by JS -->
+
+                <!-- Dashboard View -->
+                <div id="view-dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="icon-box blue">
+                                <i class="ph ph-currency-dollar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="label">Today's Sales</span>
+                                <h3 id="dash-today-sales">0.00</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box purple">
+                                <i class="ph ph-receipt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="label">Transactions</span>
+                                <h3 id="dash-today-count">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box green">
+                                <i class="ph ph-package"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="label">Total Products</span>
+                                <h3 id="dash-total-products">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box orange">
+                                <i class="ph ph-warning-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="label">Low Stock</span>
+                                <h3 id="dash-low-stock">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card recent-sales">
+                            <div class="card-header">
+                                <h3>Recent Sales</h3>
+                                <button class="btn-text" onclick="app.navigate('reports')">View All</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Receipt</th>
+                                            <th>Time</th>
+                                            <th>Total</th>
+                                            <th>Method</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dash-recent-sales-body">
+                                        <!-- Rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card low-stock-alert">
+                            <div class="card-header">
+                                <h3>Low Stock Alerts</h3>
+                                <button class="btn-text" onclick="app.navigate('inventory')">Manage</button>
+                            </div>
+                            <div class="list-group" id="dash-low-stock-list">
+                                <!-- Items -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products View -->
+                <div id="view-products" class="view-section hidden">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="product-search" placeholder="Search products...">
+                        </div>
+                        <button class="btn-primary" onclick="app.openModal('product-modal')">
+                            <i class="ph ph-plus"></i> Add Product
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table" id="products-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Barcode</th>
+                                        <th>Category</th>
+                                        <th>Cost</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POS View -->
+                <div id="view-pos" class="view-section hidden">
+                    <div class="pos-layout">
+                        <div class="pos-products">
+                            <div class="pos-search">
+                                <div class="search-box block">
+                                    <i class="ph ph-magnifying-glass"></i>
+                                    <input type="text" id="pos-search" placeholder="Scan barcode or search name...">
+                                </div>
+                                <div class="categories-pills" id="pos-categories">
+                                    <button class="pill active">All</button>
+                                    <!-- Dynamic categories -->
+                                </div>
+                            </div>
+                            <div class="products-grid" id="pos-products-grid">
+                                <!-- Product Cards -->
+                            </div>
+                        </div>
+                        <div class="pos-cart">
+                            <div class="cart-header">
+                                <h3>Current Sale</h3>
+                                <button class="btn-icon" onclick="app.clearCart()"><i class="ph ph-trash"></i></button>
+                            </div>
+                            <div class="cart-items" id="pos-cart-items">
+                                <!-- Cart Items -->
+                                <div class="empty-state">
+                                    <i class="ph ph-shopping-bag"></i>
+                                    <p>Cart is empty</p>
+                                </div>
+                            </div>
+                            <div class="cart-footer">
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="pos-subtotal">0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total</span>
+                                    <span id="pos-total">0.00</span>
+                                </div>
+                                <button class="btn-primary full-width large" onclick="app.showCheckout()">
+                                    Checkout Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory View -->
+                <div id="view-inventory" class="view-section hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Stock Inventory</h3>
+                            <button class="btn-primary" onclick="app.openModal('stock-adjust-modal')">
+                                <i class="ph ph-sliders-horizontal"></i> Adjust Stock
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Current Stock</th>
+                                        <th>Value (Cost)</th>
+                                        <th>Value (Sell)</th>
+                                        <th>Movement</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- JS populated -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dealers View -->
+                <div id="view-dealers" class="view-section hidden">
+                    <div class="action-bar">
+                        <div class="search-box">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="dealer-search" placeholder="Search dealers...">
+                        </div>
+                        <button class="btn-primary" onclick="app.openModal('dealer-modal')">
+                            <i class="ph ph-plus"></i> Add Dealer
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table" id="dealers-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Address</th>
+                                        <th>Email</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchases View -->
+                <div id="view-purchases" class="view-section hidden">
+                    <div class="action-bar">
+                        <button class="btn-primary" onclick="app.openModal('purchase-modal')">
+                            <i class="ph ph-plus"></i> New Purchase Order
+                        </button>
+                    </div>
+                    <div class="card">
+                        <div class="table-responsive">
+                            <table class="table" id="purchases-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Dealer</th>
+                                        <th>Items</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports View -->
+                <div id="view-reports" class="view-section hidden">
+                    <div class="reports-container">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Sales History</h3>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table" id="sales-report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Receipt #</th>
+                                            <th>Date</th>
+                                            <th>Items</th>
+                                            <th>Total</th>
+                                            <th>Method</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="product-modal-title">Add New Product</h3>
+                <button class="btn-icon" onclick="app.closeModal('product-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <input type="hidden" id="p-id">
+                    <div class="form-group">
+                        <label>Product Name <span class="required">*</span></label>
+                        <input type="text" id="p-name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Barcode</label>
+                            <input type="text" id="p-barcode">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="p-category" list="category-list">
+                            <datalist id="category-list">
+                                <!-- Populated dynamically -->
+                            </datalist>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cost Price</label>
+                            <input type="number" step="0.01" id="p-cost" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Selling Price <span class="required">*</span></label>
+                            <input type="number" step="0.01" id="p-price" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Current Stock</label>
+                            <input type="number" id="p-stock" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Unit (e.g. pcs)</label>
+                            <input type="text" id="p-unit" value="pcs">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Low Stock Alert Level</label>
+                            <input type="number" id="p-alert" value="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="p-status">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal('product-modal')">Cancel</button>
+                <button class="btn-primary" onclick="app.saveProduct()">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dealer Modal -->
+    <div id="dealer-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="dealer-modal-title">Add New Dealer</h3>
+                <button class="btn-icon" onclick="app.closeModal('dealer-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="dealer-form">
+                    <input type="hidden" id="d-id">
+                    <div class="form-group">
+                        <label>Dealer Name <span class="required">*</span></label>
+                        <input type="text" id="d-name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="text" id="d-phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="d-email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="d-address" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal('dealer-modal')">Cancel</button>
+                <button class="btn-primary" onclick="app.saveDealer()">Save Dealer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div id="purchase-modal" class="modal-overlay hidden">
+        <div class="modal large-modal">
+            <div class="modal-header">
+                <h3>New Purchase Order</h3>
+                <button class="btn-icon" onclick="app.closeModal('purchase-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Dealer <span class="required">*</span></label>
+                        <select id="pur-dealer" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Invoice Number</label>
+                        <input type="text" id="pur-invoice">
+                    </div>
+                </div>
+
+                <div class="purchase-items-area">
+                    <h4>Items</h4>
+                    <div class="form-row item-input-row">
+                        <div class="form-group flex-grow">
+                            <select id="pur-product-select">
+                                <option value="">Select Product...</option>
+                            </select>
+                        </div>
+                        <div class="form-group w-small">
+                            <input type="number" id="pur-qty" placeholder="Qty" min="1">
+                        </div>
+                        <div class="form-group w-small">
+                            <input type="number" id="pur-cost" placeholder="Cost" step="0.01">
+                        </div>
+                        <button class="btn-secondary" onclick="app.addPurchaseItem()">Add</button>
+                    </div>
+
+                    <div class="table-responsive small-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Qty</th>
+                                    <th>Unit Cost</th>
+                                    <th>Subtotal</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchase-items-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="purchase-total">
+                    <span>Total Cost: </span>
+                    <strong id="pur-total">0.00</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal('purchase-modal')">Cancel</button>
+                <button class="btn-primary" onclick="app.savePurchase()">Confirm Purchase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Finalize Sale</h3>
+                <button class="btn-icon" onclick="app.closeModal('checkout-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="checkout-summary">
+                    <div class="summary-row large">
+                        <span>Total to Pay</span>
+                        <strong id="chk-total">0.00</strong>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <label>Payment Method</label>
+                    <div class="methods-grid">
+                        <button class="method-card active" onclick="app.selectPayment('cash', this)">
+                            <i class="ph ph-money"></i> Cash
+                        </button>
+                        <button class="method-card" onclick="app.selectPayment('card', this)">
+                            <i class="ph ph-credit-card"></i> Card
+                        </button>
+                        <button class="method-card" onclick="app.selectPayment('qr', this)">
+                            <i class="ph ph-qr-code"></i> QR
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cash Given</label>
+                    <input type="number" id="chk-cash-given" placeholder="Amount received"
+                        oninput="app.calculateChange()">
+                </div>
+                <div class="change-display">
+                    <span>Change: </span>
+                    <strong id="chk-change">0.00</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal('checkout-modal')">Back</button>
+                <button class="btn-primary" onclick="app.confirmSale()">Complete Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="modal-overlay hidden">
+        <div class="modal small-modal">
+            <div class="modal-body receipt-body" id="receipt-content">
+                <!-- Receipt content generated by JS -->
+            </div>
+            <div class="modal-footer centered">
+                <button class="btn-secondary" onclick="app.closeModal('receipt-modal')">Close</button>
+                <button class="btn-primary" onclick="window.print()">Print</button>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Stock Adjustment Modal -->
+    <div id="stock-adjust-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Adjust Stock</h3>
+                <button class="btn-icon" onclick="app.closeModal('stock-adjust-modal')"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="adjust-form">
+                    <div class="form-group">
+                        <label>Product <span class="required">*</span></label>
+                        <select id="adj-product" required onchange="app.onAdjustProductChange()">
+                            <option value="">Select Product...</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Current Stock</label>
+                            <input type="text" id="adj-current" readonly disabled style="background:#f3f4f6">
+                        </div>
+                        <div class="form-group">
+                            <label>Adjustment Type</label>
+                            <select id="adj-type">
+                                <option value="add">Add (+)</option>
+                                <option value="subtract">Subtract (-)</option>
+                                <option value="set">Set to (=)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity / New Value <span class="required">*</span></label>
+                        <input type="number" id="adj-qty" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Reason <span class="required">*</span></label>
+                        <input type="text" id="adj-reason" placeholder="e.g. Broken item, Inventory count, Gift"
+                            required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal('stock-adjust-modal')">Cancel</button>
+                <button class="btn-primary" onclick="app.saveStockAdjustment()">Confirm Adjustment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Action Successful</div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
